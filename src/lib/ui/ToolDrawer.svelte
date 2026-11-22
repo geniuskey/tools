@@ -43,7 +43,7 @@
     <div class="top">
       <a class="brand" href="/" onclick={close}>
         <Logo size={22} />
-        <span>tools<span class="dim">.euiyun.com</span></span>
+        <span>tools</span>
       </a>
       <button class="icon" onclick={close} aria-label="닫기">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
@@ -170,10 +170,6 @@
     letter-spacing: -0.02em;
     text-decoration: none;
     border-radius: 6px;
-  }
-  .dim {
-    color: var(--faint);
-    font-weight: 550;
   }
 
   nav {

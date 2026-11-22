@@ -10,16 +10,21 @@
 </script>
 
 <svelte:head>
-  <title>tools.euiyun.com — 제대로 만든 웹 도구</title>
+  <title>tools — 제대로 만든 웹 도구</title>
   <meta name="description" content="데이터 뷰어, 비교, 텍스트(정규식 · 글자 수), 계산기, 단위 변환, 날짜 계산기(근무일 · 공휴일), cron 풀이, 인코딩 · 해시, 이미지 편집기, 이미지 일괄 변환, 화면 녹화, 색상 · 대비, QR 코드, 행사 타이머, 조 편성 · 사다리, 이름표 · 좌석표, 추첨기. 단순해 보이지만 끝까지 만든 웹 도구 모음. 설치와 가입 없이 브라우저 안에서만 동작합니다." />
+  <meta property="og:title" content="tools — 제대로 만든 웹 도구" />
+  <meta property="og:description" content="데이터 뷰어, 비교, 텍스트(정규식 · 글자 수), 계산기, 단위 변환, 날짜 계산기(근무일 · 공휴일), cron 풀이, 인코딩 · 해시, 이미지 편집기, 이미지 일괄 변환, 화면 녹화, 색상 · 대비, QR 코드, 행사 타이머, 조 편성 · 사다리, 이름표 · 좌석표, 추첨기. 단순해 보이지만 끝까지 만든 웹 도구 모음. 설치와 가입 없이 브라우저 안에서만 동작합니다." />
+  <meta property="og:site_name" content="tools" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tools.euiyun.com/" />
 </svelte:head>
 
 <div class="wrap">
   <header>
     <span class="menu"><ToolDrawer /></span>
-    <a class="brand" href="/" aria-label="tools.euiyun.com">
+    <a class="brand" href="/" aria-label="tools">
       <Logo size={24} />
-      <span>tools<span class="dim">.euiyun.com</span></span>
+      <span>tools</span>
     </a>
     <nav>
       <a href="https://office.euiyun.com" rel="noopener">office ↗</a>
@@ -277,7 +282,7 @@
 
   <footer>
     <span>문서 작업은 <a href="https://office.euiyun.com" rel="noopener">office.euiyun.com</a></span>
-    <span>© euiyun.com</span>
+    <span>© 2026 <a href="https://euiyun.com" rel="noopener">Euiyun Lab</a></span>
   </footer>
 </div>
 
@@ -307,10 +312,6 @@
     font-size: 16px;
     letter-spacing: -0.02em;
     text-decoration: none;
-  }
-  .dim {
-    color: var(--faint);
-    font-weight: 550;
   }
   nav {
     display: flex;

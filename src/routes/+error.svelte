@@ -163,7 +163,7 @@
 </script>
 
 <svelte:head>
-  <title>{missing ? '없는 주소' : '오류'} ({status}) — tools.euiyun.com</title>
+  <title>{missing ? '없는 주소' : '오류'} ({status}) — tools</title>
   <meta name="robots" content="noindex" />
 </svelte:head>
 
@@ -174,9 +174,9 @@
 <div class="wrap">
   <header>
     <ToolDrawer />
-    <a class="brand" href="/" aria-label="tools.euiyun.com">
+    <a class="brand" href="/" aria-label="tools">
       <Logo size={24} />
-      <span>tools<span class="dim">.euiyun.com</span></span>
+      <span>tools</span>
     </a>
     <nav><ThemeToggle /></nav>
   </header>
@@ -297,10 +297,6 @@
     font-size: 16px;
     letter-spacing: -0.02em;
     text-decoration: none;
-  }
-  .dim {
-    color: var(--faint);
-    font-weight: 550;
   }
 
   .hero {

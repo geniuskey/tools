@@ -15,7 +15,7 @@
 </script>
 
 <svelte:head>
-  <title>{info.name} — tools.euiyun.com</title>
+  <title>{info.name} — tools</title>
   <meta name="description" content={info.tagline} />
 </svelte:head>
 
