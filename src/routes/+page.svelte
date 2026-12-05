@@ -234,6 +234,23 @@
 | 김하늘 | 5,200 |</pre>
               <div class="pv-fmts">{#each ['마크다운', 'HTML', 'Jira', 'SQL'] as f, i (f)}<em class:on={i === 0}>{f}</em>{/each}</div>
             </div>
+          {:else if t.id === 'markdown'}
+            <div class="pv-mdc">
+              <code class="pv-junk">&lt;span <s>style="font:11pt Arial"</s> <s>class="c7"</s>&gt;</code>
+              <div class="pv-doc">
+                <b class="pv-h">주간 회의록</b>
+                <p><strong>배포</strong>는 금요일,</p>
+                <p><u>릴리스 노트</u></p>
+                <p class="pv-li"><i class="on"></i>QA 요청</p>
+                <p class="pv-li"><i></i>공지 메일</p>
+              </div>
+              <i class="pv-arrow">→</i>
+              <pre class="pv-src"><span class="h">## 주간 회의록</span>
+<span class="m">**</span><b>배포</b><span class="m">**</span>는 금요일,
+<span class="m">[</span><u>릴리스 노트</u><span class="m">](…)</span>
+<span class="m">- [x]</span> QA 요청
+<span class="m">- [ ]</span> 공지 메일</pre>
+            </div>
           {:else if t.id === 'pay'}
             <div class="pv-pay">
               <span class="pv-q">연봉 <b>4,500만</b> · 가족 1명</span>
@@ -1378,6 +1395,103 @@
     background: var(--app-soft);
     color: var(--text);
     font-weight: 700;
+  }
+
+  /* 미리보기: 마크다운 변환 */
+  .pv-mdc {
+    position: absolute;
+    inset: 0 16px;
+    align-content: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.08fr);
+    align-items: center;
+    gap: 7px;
+  }
+  .pv-junk {
+    grid-column: 1 / -1;
+    justify-self: start;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding: 2px 7px;
+    border-radius: 6px;
+    border: 1px dashed var(--border-strong);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    color: var(--muted);
+  }
+  .pv-junk s {
+    text-decoration-color: #e03131;
+    text-decoration-thickness: 1.5px;
+    opacity: 0.75;
+  }
+  .pv-doc {
+    padding: 8px 9px;
+    border-radius: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    font-size: 10.5px;
+    line-height: 1.5;
+    display: grid;
+    gap: 0;
+    min-width: 0;
+  }
+  .pv-doc p {
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pv-h {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .pv-doc u,
+  .pv-src u {
+    color: #1c7ed6;
+    text-decoration: none;
+  }
+  .pv-doc u {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .pv-li {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .pv-li i {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 2.5px;
+    border: 1.5px solid var(--border-strong);
+  }
+  .pv-li i.on {
+    border-color: var(--app);
+    background: var(--app);
+  }
+  .pv-src {
+    margin: 0;
+    padding: 8px 9px;
+    border-radius: 7px;
+    background: var(--surface);
+    border: 1px solid var(--app-line);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    line-height: 1.6;
+    overflow: hidden;
+    min-width: 0;
+  }
+  .pv-src .h {
+    font-weight: 800;
+    color: var(--app);
+  }
+  .pv-src .m {
+    color: var(--app);
+    opacity: 0.8;
   }
 
   /* 미리보기: 연봉 · 금액 */
