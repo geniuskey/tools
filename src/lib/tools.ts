@@ -48,6 +48,18 @@ export const tools: ToolInfo[] = [
     keywords: 'table convert markdown html csv tsv excel sheet jira confluence redmine textile mediawiki wiki latex tabular sql insert ascii box slack 표 변환 마크다운 엑셀 시트 표만들기 테이블 위키 깃허브 노션 슬랙 글자표',
   },
   {
+    id: 'markdown',
+    group: 'work',
+    href: '/markdown',
+    name: '마크다운 변환',
+    short: '웹 글 → 마크다운 · 깨끗한 HTML',
+    icon: 'M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5zM7 15V9l2.5 3L12 9v6M16 9v6M14 13l2 2 2-2',
+    tagline: '웹 · 구글 문서 · 워드에서 복사한 글을 마크다운이나 깨끗한 HTML 로. 굵게 · 링크 · 제목 · 목록 · 표만 남기고 지저분한 서식은 걷어 냅니다.',
+    color: 'var(--c-markdown)',
+    features: ['붙여넣은 서식에서 제목 · 굵게 · 링크 · 목록 · 표 · 코드만 남기기', '구글 문서 · 워드의 style 서식과 목록까지 알아보기', '마크다운 · 깨끗한 HTML · 서식 있는 글 · 일반 글 · Jira', '마크다운을 붙여넣으면 거꾸로 HTML · 서식 있는 글로'],
+    keywords: 'markdown md html clean paste rich text convert gfm jira confluence google docs word notion 마크다운 변환 html 정리 서식 제거 지우기 붙여넣기 웹 복사 링크 굵게 제목 깃허브 노션 구글 문서 워드 리치 텍스트 태그 제거 css 제거',
+  },
+  {
     id: 'diff',
     group: 'work',
     href: '/diff',
