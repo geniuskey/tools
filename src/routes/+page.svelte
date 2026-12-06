@@ -17,6 +17,11 @@
   <meta property="og:site_name" content="tools" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tools.euiyun.com/" />
+  <meta property="og:image" content="https://tools.euiyun.com/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="tools 첫 화면: 단순한 도구를, 끝까지 만들었습니다. 데이터 뷰어 · 표 변환 · 마크다운 변환 카드" />
+  <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <div class="wrap">
