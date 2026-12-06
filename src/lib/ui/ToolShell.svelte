@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { toolById } from '$lib/tools';
+  import { absolute, jsonLd, OG_IMAGE, OG_IMAGE_ALT, SITE, SITE_NAME } from '$lib/seo';
   import Logo from './Logo.svelte';
   import ThemeToggle from './ThemeToggle.svelte';
   import ToolDrawer from './ToolDrawer.svelte';
@@ -12,11 +13,45 @@
   }: { tool: string; actions?: Snippet; children: Snippet } = $props();
 
   const info = $derived(toolById(tool));
+  const url = $derived(absolute(info.href));
+  const title = $derived(`${info.title} — ${SITE_NAME}`);
+  const ld = $derived(
+    jsonLd({
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: info.name,
+      alternateName: info.title,
+      description: info.tagline,
+      url,
+      image: OG_IMAGE,
+      inLanguage: 'ko',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any',
+      browserRequirements: 'Requires JavaScript',
+      featureList: info.features,
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'KRW' },
+      isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE}/` },
+    }),
+  );
 </script>
 
 <svelte:head>
-  <title>{info.name} — tools</title>
+  <title>{title}</title>
   <meta name="description" content={info.tagline} />
+  <link rel="canonical" href={url} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={info.tagline} />
+  <meta property="og:site_name" content={SITE_NAME} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content={OG_IMAGE} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={OG_IMAGE_ALT} />
+  <meta name="twitter:card" content="summary_large_image" />
+  {@html ld}
 </svelte:head>
 
 <div class="shell app-scope" style:--app={info.color}>

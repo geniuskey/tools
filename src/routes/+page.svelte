@@ -7,6 +7,15 @@
   import Logo from '$lib/ui/Logo.svelte';
   import ThemeToggle from '$lib/ui/ThemeToggle.svelte';
   import ToolDrawer from '$lib/ui/ToolDrawer.svelte';
+  import { jsonLd, SITE, SITE_NAME } from '$lib/seo';
+
+  const ld = jsonLd({
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', '@id': `${SITE}/#website`, name: SITE_NAME, url: `${SITE}/`, inLanguage: 'ko', publisher: { '@id': `${SITE}/#org` } },
+      { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Euiyun Lab', url: `${SITE}/`, logo: `${SITE}/favicon.svg` },
+    ],
+  });
 </script>
 
 <svelte:head>
@@ -17,11 +26,14 @@
   <meta property="og:site_name" content="tools" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tools.euiyun.com/" />
+  <meta property="og:locale" content="ko_KR" />
+  <link rel="canonical" href="https://tools.euiyun.com/" />
   <meta property="og:image" content="https://tools.euiyun.com/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="tools 첫 화면: 단순한 도구를, 끝까지 만들었습니다. 데이터 뷰어 · 표 변환 · 마크다운 변환 카드" />
   <meta name="twitter:card" content="summary_large_image" />
+  {@html ld}
 </svelte:head>
 
 <div class="wrap">

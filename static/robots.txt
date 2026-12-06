@@ -1,4 +1,1 @@
-User-agent: *
-Allow: /
-
 Sitemap: https://tools.euiyun.com/sitemap.xml

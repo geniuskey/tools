@@ -7,3 +7,10 @@
 
 /_app/immutable/*
   Cache-Control: public, max-age=31536000, immutable
+
+# pages.dev 주소(정본 · 미리보기)는 검색에 올리지 않는다. 정본은 tools.euiyun.com.
+https://tools-7f5.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:sub.tools-7f5.pages.dev/*
+  X-Robots-Tag: noindex
